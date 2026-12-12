@@ -1,8 +1,5 @@
 # TaskMaster – collaborative task tracking backend
 
-A REST API for creating, assigning and tracking tasks inside teams, with comments, file attachments and
-real-time notifications.
-
 **Stack:** Java 21 · Spring Boot 3.3 · Spring Security + JWT · Spring Data JPA (Hibernate) · SQLite · Maven
 
 ## Features
@@ -43,9 +40,9 @@ Other settings (token lifetime, max upload size, port) are in `src/main/resource
 ```bash
 # 1. register (returns a token) and log in
 curl -s -X POST localhost:8080/api/auth/register -H 'Content-Type: application/json' \
-  -d '{"username":"alice","email":"alice@example.com","password":"Passw0rd!x","fullName":"Alice"}'
+  -d '{"username":"anand","email":"anand@example.com","password":"Passw0rd!x","fullName":"Anand"}'
 TOKEN=$(curl -s -X POST localhost:8080/api/auth/login -H 'Content-Type: application/json' \
-  -d '{"identifier":"alice","password":"Passw0rd!x"}' | python3 -c 'import sys,json;print(json.load(sys.stdin)["token"])')
+  -d '{"identifier":"anand","password":"Passw0rd!x"}' | python3 -c 'import sys,json;print(json.load(sys.stdin)["token"])')
 AUTH="Authorization: Bearer $TOKEN"
 
 # 2. create a task
@@ -147,3 +144,7 @@ src/main/java/com/taskmaster
 ├── security/     JWT service + request filter
 └── service/      business logic, SSE hub, specifications
 ```
+
+## Author
+
+Anand
